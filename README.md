@@ -2,6 +2,7 @@
 
 Make writing [Pandoc](https://pandoc.org/) [Lua filters](https://pandoc.org/lua-filters.html) a pleasure by using these language server definitions for use with [`lua-language-server`](https://github.com/LuaLS/lua-language-server).
 The definitions include Pandoc's element types as well as function definitions for the [`pandoc`](https://pandoc.org/lua-filters.html#module-pandoc) module, enabling **static type checking, autocompletion, and automatic display of documentation**.
+See the [list of available types](#available-types) for the names you can use in type annotations.
 
 ## Installation
 
@@ -72,3 +73,36 @@ return {
 }
 ```
 The `Filter` type is either a `FilterTable`, or an array of `FilterTable`s, or an array of an array of `FilterTable`s, and so on. A `FilterTable` is a table of filter functions (the return value above is an example). Therefore, in the above example, the `---@type FilterTable` annotation could have been used as well (though if a nested table was returned, the `Filter` type would have to be used).
+
+## Available types
+
+This list covers the named class (`@class`) and alias (`@alias`) declarations provided by this project.
+To look up a type's definition, follow the link to its source file and search for its name.
+Types built into Lua or defined by the LPeg submodule are not included, nor are individual function or global variable declarations.
+
+### Documents, elements and filters
+
+Defined in [`types.lua`](types.lua):
+
+- **Documents and metadata:** `Pandoc`, `Meta`, `MetaValue`, `MetaBool`, `MetaString`, `MetaInlines`, `MetaBlocks`, `MetaList`, `MetaMap`.
+- **Lists and shared types:** `List<T>`, `Cloneable`, `Walkable`.
+- **Block elements and sequences:** `Block`, `Blocks`, `BlockQuote`, `BulletList`, `CodeBlock`, `DefinitionList`, `Div`, `Figure`, `Header`, `HorizontalRule`, `LineBlock`, `OrderedList`, `Para`, `Plain`, `RawBlock`, `Table`.
+- **Inline elements and sequences:** `Inline`, `Inlines`, `Cite`, `Code`, `Emph`, `Image`, `LineBreak`, `Link`, `Math`, `Note`, `Quoted`, `RawInline`, `SmallCaps`, `SoftBreak`, `Space`, `Span`, `Str`, `Strikeout`, `Strong`, `Subscript`, `Superscript`, `Underline`.
+- **Attributes, citations and list numbering:** `Attr`, `Attributes`, `Citation`, `CitationMode`, `ListAttributes`, `ListNumberStyle`, `ListNumberDelim`.
+- **Table components:** `Alignment`, `Caption`, `Cell`, `ColSpec`, `Row`, `TableBody`, `TableFoot`, `TableHead`, `SimpleTable`.
+- **Filters:** `Filter`, `FilterTable`.
+
+### Options, state and other types
+
+Also defined in [`types.lua`](types.lua):
+
+- **Readers:** `ReaderOptions`, `TrackChangesOption`, `Sources`.
+- **Writer options:** `WriterOptions`, `Extension`, `CiteMethod`, `EmailObfuscationMethod`, `ReferenceLocation`, `TopLevelDivision`, `TextWrapMethod`, `HTMLMathMethod`.
+- **State, logging and versions:** `CommonState`, `LogMessage`, `Verbosity`, `Version`.
+- **Layouts, templates and document structure:** `Doc`, `Template`, `Chunk`, `ChunkedDoc`, `SecInfo`.
+
+### Types defined in other modules
+
+- Templates ([`pandoc/template.lua`](pandoc/template.lua)): `TemplateContext`.
+- Text ([`pandoc/text.lua`](pandoc/text.lua)): `Encoding`.
+- ZIP archives ([`pandoc/zip.lua`](pandoc/zip.lua)): `ZipArchive`, `ZipEntry`, `ZipOptions`.
